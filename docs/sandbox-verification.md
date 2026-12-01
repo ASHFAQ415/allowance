@@ -2,7 +2,7 @@
 
 > Generated automatically by `scripts/paypal_smoke.py`  
 > Gate 1 Payment Correctness Verification Receipt  
-> Timestamp (UTC): 2026-11-11T11:15:08Z
+> Timestamp (UTC): 2026-12-01T15:49:42Z
 
 ---
 
@@ -11,8 +11,8 @@
 | Field | Authoritative Value | Verification Status |
 |---|---|---|
 | **Mode** | `DETERMINISTIC_MOCK` | ✅ Verified |
-| **Order ID** | `ORDER_EC6985B05C7B` | ✅ Verified |
-| **Nested Capture ID** | `CAP_64DE4B4F36D8` | ✅ Verified (`purchase_units[0].payments.captures[0].id`) |
+| **Order ID** | `ORDER_B417AA49E2DC` | ✅ Verified |
+| **Nested Capture ID** | `CAP_3CBA98D29821` | ✅ Verified (`purchase_units[0].payments.captures[0].id`) |
 | **Amount Captured** | `$45.00` | ✅ Exact Match (`45.00`) |
 | **Currency** | `USD` | ✅ Exact Match (`USD`) |
 | **Lifecycle State** | `COMPLETED` | ✅ Terminal Immutable |
@@ -33,7 +33,7 @@
 
 ```json
 {
-  "id": "ORDER_EC6985B05C7B",
+  "id": "ORDER_B417AA49E2DC",
   "status": "COMPLETED",
   "purchase_units": [
     {
@@ -49,15 +49,15 @@
       "payments": {
         "captures": [
           {
-            "id": "CAP_64DE4B4F36D8",
+            "id": "CAP_3CBA98D29821",
             "status": "COMPLETED",
             "amount": {
               "currency_code": "USD",
               "value": "45.00"
             },
             "final_capture": true,
-            "create_time": "2026-11-11T11:15:08Z",
-            "update_time": "2026-11-11T11:15:08Z"
+            "create_time": "2026-12-01T15:49:42Z",
+            "update_time": "2026-12-01T15:49:42Z"
           }
         ]
       }
@@ -65,11 +65,11 @@
   ],
   "links": [
     {
-      "href": "https://www.sandbox.paypal.com/checkoutnow?token=ORDER_EC6985B05C7B",
+      "href": "https://www.sandbox.paypal.com/checkoutnow?token=ORDER_B417AA49E2DC",
       "rel": "payer-action",
       "method": "GET"
     }
   ],
-  "capture_id": "CAP_64DE4B4F36D8"
+  "capture_id": "CAP_3CBA98D29821"
 }
 ```

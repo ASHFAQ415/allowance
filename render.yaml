@@ -1,5 +1,4 @@
 # Render Blueprint for Allowance v5.0
-# 100% Free-Tier Compatible (no paid persistent disks required)
 services:
   - type: web
     name: allowance-platform
@@ -8,6 +7,8 @@ services:
     region: oregon
     healthCheckPath: /health
     envVars:
+      - key: APP_ENV
+        value: production
       - key: PORT
         value: 8000
       - key: DB_PATH
@@ -15,6 +16,10 @@ services:
       - key: PAYPAL_MODE
         value: mock
       - key: ALLOW_DEMO_RESET
-        value: "true"
+        value: "false"
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: DEMO_SESSION_TOKEN
+        generateValue: true
       - key: PYTHONPATH
         value: "."

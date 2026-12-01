@@ -36,8 +36,11 @@ except ImportError:
             self.name = name
             self.auto_error = auto_error
 
-ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "dev-secret-admin-token-min-32-chars-long-abc-123")
-DEMO_SESSION_TOKEN = os.environ.get("DEMO_SESSION_TOKEN", "demo-session-token-allowance-hackathon-2026")
+_DEV_DEFAULT_ADMIN_TOKEN = "dev-secret-admin-token-min-32-chars-long-abc-123"
+_DEV_DEFAULT_DEMO_SESSION_TOKEN = "demo-session-token-allowance-hackathon-2026"
+
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", _DEV_DEFAULT_ADMIN_TOKEN)
+DEMO_SESSION_TOKEN = os.environ.get("DEMO_SESSION_TOKEN", _DEV_DEFAULT_DEMO_SESSION_TOKEN)
 DEFAULT_TENANT_ID = os.environ.get("DEMO_TENANT_ID", "tenant_demo")
 APP_ENV = os.environ.get("APP_ENV", "development")
 
@@ -53,10 +56,17 @@ session_header = APIKeyHeader(name="X-Demo-Session", auto_error=False)
 
 
 def verify_startup_security_config():
-    """Startup verification: in production, admin token must be >= 32 chars."""
-    if APP_ENV == "production":
-        if not ADMIN_TOKEN or len(ADMIN_TOKEN) < 32:
+    """Startup verification: in production, reject missing, short, or default tokens."""
+    env = os.environ.get("APP_ENV", APP_ENV).strip().lower()
+    if env == "production":
+        admin_tok = os.environ.get("ADMIN_TOKEN", ADMIN_TOKEN)
+        if not admin_tok or len(admin_tok) < 32:
             raise RuntimeError("FATAL: In production, ADMIN_TOKEN must be set and at least 32 characters long.")
+        if admin_tok == _DEV_DEFAULT_ADMIN_TOKEN:
+            raise RuntimeError("FATAL: In production, ADMIN_TOKEN must not use the development default.")
+        demo_tok = os.environ.get("DEMO_SESSION_TOKEN", DEMO_SESSION_TOKEN)
+        if not demo_tok or demo_tok == _DEV_DEFAULT_DEMO_SESSION_TOKEN:
+            raise RuntimeError("FATAL: In production, DEMO_SESSION_TOKEN must not use the development default.")
 
 
 def get_client_ip(request: Request) -> str:
